@@ -469,7 +469,7 @@
         v: { n: n, t: t, t1: t + 1, after: n + 1 },
         d: [
           { at: 'build', cap: n + ', with one more yellow cube ready', spec: tu(t, 9, null, { beside: ['Y'], besideLabel: 'One more unit' }) },
-          { at: 'explore', cap: '10 yellow units are the same as 1 red ten. The Units box can only show one digit, 0 to 9, so swap them', spec: tu(t, 10, false) },
+          { at: 'explore', cap: '10 yellow units are the same as 1 red ten. The units place can only show one digit, 0 to 9, so swap them', spec: tu(t, 10, false) },
           { at: 'explore', cap: 'Swap the 10 yellow units for 1 red ten. Now it is ' + (t + 1) + ' tens and 0 units, which we write as ' + (n + 1), spec: tu(t + 1, 0) }
         ]
       };
