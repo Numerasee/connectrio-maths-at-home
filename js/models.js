@@ -250,10 +250,12 @@
     build: function (p) {
       var w = p.whole, a = p.a, b = w - a;
       return {
-        v: { whole: w, a: a, b: b, eq: a + ' + ' + b + ' = ' + w, eqTake: w + ' − ' + a + ' = ' + b },
+        v: { whole: w, a: a, b: b, eq: a + ' + ' + b + ' = ' + w, eqTake: w + ' − ' + a + ' = ' + b,
+             // the rest of the fact family (a double like 3 + 3 has only one of each)
+             famSwap: a === b ? '' : b + ' + ' + a + ' = ' + w, famTake: a === b ? '' : w + ' − ' + b + ' = ' + a },
         d: [
           { at: 'build', cap: w + ' cubes in the whole, all one colour, so your child decides how to split them', spec: ppw({}, {}, { cubes: rep('R', w) }) },
-          { at: 'explore', cap: 'Split into ' + a + ' and ' + b + '. The whole, ' + w + ', is written in the Whole box', spec: ppw({ cubes: rep('R', a) }, { cubes: rep('Y', b) }, { write: String(w) }) }
+          { at: 'explore', cap: 'Split into ' + a + ' and ' + b + '. The whole, ' + w + ', is written in the Whole box', spec: ppw({ cubes: rep('R', a) }, { cubes: rep('R', b) }, { write: String(w) }) } // the same red cubes, moved up
         ]
       };
     }

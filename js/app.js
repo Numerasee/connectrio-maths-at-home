@@ -48,9 +48,8 @@
     // optional written calculation under each picture, as it would look in homework ({a}, {sum}… come from the activity)
     function sum(k) {
       var t = it.sums && it.sums[k], rv = resAt[k] || res; if (!t || !rv) return '';
-      return '<p class="sum">' + t.split('\n').map(function (line, i) {
-        return '<span class="' + (i ? 'sub' : 'main') + '">' + esc(line.replace(/\{(\w+)\}/g, function (m, v) { return rv.v[v]; })) + '</span>';
-      }).join('') + '</p>';
+      var lines = t.split('\n').map(function (line) { return line.replace(/\{(\w+)\}/g, function (m, v) { return rv.v[v]; }); }).filter(Boolean);
+      return '<p class="sum">' + lines.map(function (line, i) { return '<span class="' + (i ? 'sub' : 'main') + '">' + esc(line) + '</span>'; }).join('') + '</p>';
     }
     var pics = ds.map(function (d, k, arr) {
       return '<figure>' + (arr.length > 1 && !it.examples ? '<span class="step">' + (k + 1) + '</span>' : '') +
