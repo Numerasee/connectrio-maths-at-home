@@ -130,6 +130,9 @@ svg { display: block; }
 figure { margin: 0; position: relative; }
 .paper { background: #fff; border-radius: 22px; padding: 10px; border: 3px solid #1B2540; box-shadow: 0 5px 0 #1B2540; }
 .paper svg { width: 100%; height: auto; max-height: 360px; }
+.sum { margin: 12px 0 0; display: flex; flex-direction: column; align-items: center; gap: 2px; background: #fff; color: #1B2540; border: 3px dashed #1B2540; border-radius: 16px; padding: 8px 12px; font-variant-numeric: tabular-nums; }
+.sum .main { font-size: 26px; font-weight: 900; letter-spacing: .02em; }
+.sum .sub { font-size: 18px; font-weight: 800; color: #4E5A76; }
 figcaption { font-size: 15px; font-weight: 700; color: var(--muted); margin-top: 10px; padding: 0 4px; }
 .step { position: absolute; top: 10px; left: 10px; z-index: 1; width: 32px; height: 32px; border-radius: 50%; background: var(--yellow); color: #1B2540; border: 3px solid #1B2540; font-weight: 900; display: grid; place-items: center; font-size: 15px; }
 .swipe { font-size: 14px; font-weight: 900; color: var(--blue-ink); margin-top: 2px; }
