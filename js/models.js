@@ -462,15 +462,16 @@
   };
 
   M.tu_exchange = {
-    gen: function (r) { return { t: ri(r, 1, 8) }; },
+    // the units and the cubes added make 10 in different ways (6 + 4, 3 + 7…), to practise number bonds to 10
+    gen: function (r) { return { t: ri(r, 1, 8), u: ri(r, 1, 9) }; },
     build: function (p) {
-      var t = p.t, n = t * 10 + 9;
+      var t = p.t, u = p.u === undefined ? 9 : p.u, k = 10 - u, n = t * 10 + u;
       return {
-        v: { n: n, t: t, t1: t + 1, after: n + 1 },
+        v: { n: n, t: t, u: u, k: k, t1: t + 1, after: n + k, eqBond: u + ' + ' + k + ' = 10', eq: n + ' + ' + k + ' = ' + (n + k) },
         d: [
-          { at: 'build', cap: n + ', with one more yellow cube ready', spec: tu(t, 9, null, { beside: ['Y'], besideLabel: 'One more unit' }) },
-          { at: 'explore', cap: '10 yellow units are the same as 1 red ten. The units place can only show one digit, 0 to 9, so swap them', spec: tu(t, 10, false) },
-          { at: 'explore', cap: 'Swap the 10 yellow units for 1 red ten. Now it is ' + (t + 1) + ' tens and 0 units, which we write as ' + (n + 1), spec: tu(t + 1, 0) }
+          { at: 'build', cap: n + ', with ' + k + ' more yellow ' + (k === 1 ? 'cube' : 'cubes') + ' ready', spec: tu(t, u, null, { beside: [rep('Y', k)], besideLabel: k === 1 ? '1 more unit' : k + ' more units' }) },
+          { at: 'explore', cap: u + ' and ' + k + ' make 10 units. 10 yellow units are the same as 1 red ten. The units place can only show one digit, 0 to 9, so swap them', spec: tu(t, 10, false) },
+          { at: 'explore', cap: 'Swap the 10 yellow units for 1 red ten. Now it is ' + (t + 1) + ' tens and 0 units, which we write as ' + (n + k), spec: tu(t + 1, 0) }
         ]
       };
     }

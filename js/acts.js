@@ -62,7 +62,8 @@ window.CX_ACTS = {
  "tu-04": {
   "model": "tu_exchange",
   "example": {
-   "t": 1
+   "t": 1,
+   "u": 6
   }
  },
  "tu-07": {
