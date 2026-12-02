@@ -66,7 +66,7 @@
       (it.challenge ? '<div class="challenge"><p>' + esc(it.challenge[0]) + '</p><span class="big">' + esc(fill(it.challenge[1], res)) + '</span>' +
         '<button type="button" class="again check" data-reveal>Check with the picture</button></div><div class="reveal" hidden>' : '') +
       '<div class="pics' + (pics.length > 1 ? ' many' : '') + '"' + (pics.length > 1 ? ' tabindex="0" role="region" aria-label="' + esc(it.title) + ', ' + pics.length + (it.examples ? ' examples"' : ' steps"') : '') + '>' + pics.join('') + '</div>' +
-      (pics.length > 1 ? '<p class="swipe" aria-hidden="true">' + (it.examples ? 'Swipe for the next number →' : 'Swipe for each step →') + '</p>' : '') +
+      (pics.length > 1 ? stepper(pics.length, it.examples ? 'Number' : 'Step') : '') +
       (it.challenge ? '</div>' : '') +
       '<div class="ask"><span class="ask-face" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F2B705"/><circle cx="14" cy="17" r="2.6" fill="#1B2540"/><circle cx="26" cy="17" r="2.6" fill="#1B2540"/><path d="M12.5 24c2 4 13 4 15 0" fill="none" stroke="#1B2540" stroke-width="2.6" stroke-linecap="round"/></svg></span>' +
       '<p class="bubble"><strong>' + esc(C.ask) + '</strong>' + calc(it.ask) + '</p></div>' +
@@ -74,6 +74,26 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/></svg>' +
       'New numbers</button></div></article>';
   }
+
+  // one full picture at a time: arrows, dots and "Step 1 of 3" so nobody gets lost between steps
+  function stepper(n, word) {
+    var dots = ''; for (var i = 0; i < n; i++) dots += '<span class="dot' + (i ? '' : ' on') + '"></span>';
+    return '<div class="stepper" data-word="' + word + '">' +
+      '<button type="button" class="nav prev" data-go="-1" aria-label="Previous ' + word.toLowerCase() + '" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<div class="where"><span class="label" aria-live="polite">' + word + ' 1 of ' + n + '</span><span class="dots" aria-hidden="true">' + dots + '</span></div>' +
+      '<button type="button" class="nav next" data-go="1" aria-label="Next ' + word.toLowerCase() + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
+  }
+  function curStep(pics) { return Math.round(pics.scrollLeft / Math.max(1, pics.clientWidth)); }
+  function syncStepper(pics) {
+    var st = pics.nextElementSibling; if (!st || !st.classList.contains('stepper')) return;
+    var n = pics.children.length, i = Math.min(n - 1, Math.max(0, curStep(pics)));
+    st.querySelector('.label').textContent = st.getAttribute('data-word') + ' ' + (i + 1) + ' of ' + n;
+    [].forEach.call(st.querySelectorAll('.dot'), function (d, k) { d.classList.toggle('on', k === i); });
+    st.querySelector('.prev').disabled = i === 0; st.querySelector('.next').disabled = i === n - 1;
+  }
+  view.addEventListener('scroll', function (e) {
+    if (e.target.classList && e.target.classList.contains('many')) syncStepper(e.target);
+  }, true);
 
   function boardPage(b) {
     document.title = b.name + ': Connectrio Maths at Home';
@@ -115,6 +135,12 @@
       var card = chk.closest('.idea'); card.querySelector('.reveal').hidden = false;
       chk.closest('.challenge').classList.add('done'); chk.style.display = 'none'; fitSums(card);
       var f = card.querySelector('.reveal .pics'); f.classList.add('fresh'); f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true });
+      return;
+    }
+    var go = e.target.closest('[data-go]');
+    if (go) {
+      var pics = go.closest('.stepper').previousElementSibling, to = curStep(pics) + +go.getAttribute('data-go');
+      pics.scrollTo({ left: to * pics.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       return;
     }
     var btn = e.target.closest('[data-again]'); if (!btn) return;
