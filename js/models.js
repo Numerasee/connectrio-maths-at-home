@@ -110,11 +110,12 @@
       var n = p.n, over = n - 5, dbl = Math.floor(n / 2), odd = n % 2;
       var five = 'one full row of five and ' + over + ' more';
       // another way: a block of pairs (a double), plus one more if the number is odd
-      var top = rep('R', dbl) + rep('Y', odd), alt = top + rep('.', 5 - top.length) + rep('R', dbl);
-      var altCap = 'Another way: ' + dbl + ' and ' + dbl + ' make ' + (2 * dbl) + (odd ? ', and 1 more makes ' + n + ' (' + (2 * dbl) + ' + 1)' : ' (double ' + dbl + ')');
+      // odd: a block of pairs (red) and 1 more (yellow), e.g. 6 + 1; even: a double, top row red and bottom row yellow, e.g. 4 + 4
+      var top = odd ? rep('R', dbl) + 'Y' : rep('R', dbl), alt = top + rep('.', 5 - top.length) + rep(odd ? 'R' : 'Y', dbl);
+      var altCap = 'Another way: ' + (odd ? (2 * dbl) + ' red and 1 more yellow make ' + n : dbl + ' red and ' + dbl + ' yellow make ' + n) + ', without filling a row';
       return {
         v: { n: n, over: over, dbl: dbl, pairs: 2 * dbl, toTen: 10 - n, fiveRel: five, cubesN: cubes(n, 'R'),
-             eqFive: n + ' = 5 + ' + over, eqAlt: n + ' = ' + dbl + ' + ' + dbl + (odd ? ' + 1' : '') },
+             eqFive: '5 + ' + over + ' = ' + n, eqAlt: (odd ? (2 * dbl) + ' + 1' : dbl + ' + ' + dbl) + ' = ' + n },
         d: [
           { at: 'build', cap: n + ' is 5 and ' + over + ' more: a full row of 5 red and ' + over + ' yellow', spec: { type: 'tenframes', frames: [rep('R', 5) + rep('Y', over)] } },
           { at: 'explore', cap: altCap, spec: { type: 'tenframes', frames: [alt] } }
@@ -196,7 +197,7 @@
       var n = p.n, t = Math.floor(n / 10), o = n % 10;
       var seq = rep('R', Math.min(n, 10)) + rep('Y', Math.min(Math.max(n - 10, 0), 10)) + rep('B', Math.max(n - 20, 0));
       return {
-        v: { n: n, tens: t, ones: o, toThirty: 30 - n, eq: n + ' = ' + (t * 10) + ' + ' + o },
+        v: { n: n, tens: t, ones: o, toThirty: 30 - n, eq: (t * 10) + ' + ' + o + ' = ' + n },
         d: [{ at: 'build', cap: n + ': ' + (t === 1 ? '1 full ten' : t + ' full tens') + (o ? ' and ' + o + ' more (' + (t * 10) + ' + ' + o + ')' : ''), spec: { type: 'tenframes', frames: frames(seq).concat(['', '']).slice(0, 3) } }] // always all three frames
       };
     }
@@ -249,7 +250,7 @@
     build: function (p) {
       var w = p.whole, a = p.a, b = w - a;
       return {
-        v: { whole: w, a: a, b: b, eq: w + ' = ' + a + ' + ' + b },
+        v: { whole: w, a: a, b: b, eq: a + ' + ' + b + ' = ' + w, eqTake: w + ' − ' + a + ' = ' + b },
         d: [
           { at: 'build', cap: w + ' cubes in the whole: ' + a + ' red and ' + b + ' yellow', spec: ppw({}, {}, { cubes: rep('R', a) + rep('Y', b) }) },
           { at: 'explore', cap: 'Split into ' + a + ' and ' + b + '. The whole, ' + w + ', is written in the Whole box', spec: ppw({ cubes: rep('R', a) }, { cubes: rep('Y', b) }, { write: String(w) }) }
@@ -427,7 +428,7 @@
     build: function (p) {
       var n = p.n, t = Math.floor(n / 10), u = n % 10;
       return {
-        v: { n: n, t: t, u: u, tv: t * 10, eq: n + ' = ' + (t * 10) + ' + ' + u },
+        v: { n: n, t: t, u: u, tv: t * 10, eq: (t * 10) + ' + ' + u + ' = ' + n },
         d: [{ at: 'build', cap: n + ': ' + t + ' red (tens) and ' + u + ' yellow (units)', spec: tu(t, u) }]
       };
     }
@@ -612,7 +613,7 @@
     build: function (p) {
       var x = htuParts(p.n);
       return {
-        v: { n: p.n, h: x.h, t: x.t, u: x.u, hv: x.hv, tv: x.tv, cubesTotal: x.h + x.t + x.u, eq: p.n + ' = ' + x.hv + ' + ' + x.tv + ' + ' + x.u },
+        v: { n: p.n, h: x.h, t: x.t, u: x.u, hv: x.hv, tv: x.tv, cubesTotal: x.h + x.t + x.u, eq: x.hv + ' + ' + x.tv + ' + ' + x.u + ' = ' + p.n },
         d: [{ at: 'build', cap: p.n + ': ' + x.h + ' blue, ' + x.t + ' red, ' + x.u + ' yellow', spec: htu(p.n) }]
       };
     }
@@ -637,7 +638,7 @@
     build: function (p) {
       var x = htuParts(p.n);
       return {
-        v: { n: p.n, h: x.h, t: x.t, u: x.u, hv: x.hv, tv: x.tv, uv: x.uv, eq: p.n + ' = ' + x.hv + ' + ' + x.tv + ' + ' + x.uv },
+        v: { n: p.n, h: x.h, t: x.t, u: x.u, hv: x.hv, tv: x.tv, uv: x.uv, eq: x.hv + ' + ' + x.tv + ' + ' + x.uv + ' = ' + p.n },
         d: [{ at: 'build', cap: p.n + ': the digit ' + x.h + ' appears twice', spec: htu(p.n) }]
       };
     }
@@ -648,7 +649,7 @@
     build: function (p) {
       var a = p.h * 100 + p.u, b = p.h * 100 + p.u * 10, wrong = p.h * 10 + p.u;
       return {
-        v: { n: a, n2: b, h: p.h, u: p.u, wrong: wrong, eq: a + ' = ' + (p.h * 100) + ' + 0 + ' + p.u, eq2: b + ' = ' + (p.h * 100) + ' + ' + (p.u * 10) + ' + 0' },
+        v: { n: a, n2: b, h: p.h, u: p.u, wrong: wrong, eq: (p.h * 100) + ' + 0 + ' + p.u + ' = ' + a, eq2: (p.h * 100) + ' + ' + (p.u * 10) + ' + 0 = ' + b },
         d: [
           { at: 'build', cap: a + ': no red cubes, and a 0 in the tens box', spec: htu(a) },
           { at: 'explore', cap: b + ': the same digits in different places', spec: htu(b) }
@@ -676,7 +677,7 @@
     build: function (p) {
       var x = htuParts(p.n), tensAll = x.h * 10 + x.t;
       return {
-        v: { n: p.n, h: x.h, t: x.t, u: x.u, hv: x.hv, tv: x.tv, eq: p.n + ' = ' + x.hv + ' + ' + x.tv + ' + ' + x.u, tensAll: tensAll, eqAlt: p.n + ' = ' + (x.hv - 100) + ' + ' + (x.tv + 100) + ' + ' + x.u },
+        v: { n: p.n, h: x.h, t: x.t, u: x.u, hv: x.hv, tv: x.tv, eq: x.hv + ' + ' + x.tv + ' + ' + x.u + ' = ' + p.n, tensAll: tensAll, eqAlt: (x.hv - 100) + ' + ' + (x.tv + 100) + ' + ' + x.u + ' = ' + p.n },
         d: [{ at: 'build', cap: p.n + ' partitioned: ' + x.hv + ', ' + x.tv + ' and ' + x.u, spec: htu(p.n) }]
       };
     }
