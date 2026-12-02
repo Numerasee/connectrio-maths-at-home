@@ -1,0 +1,98 @@
+/* Connectrio Maths at Home (parents' edition).
+   Two kinds of page: the boards (#home) and one board with ideas to try (#<board-id>). */
+(function () {
+  'use strict';
+  var C = window.CX_PARENTS, ACTS = window.CX_ACTS, CX = window.CX;
+  var view = document.getElementById('view');
+  var params = {}; // idea key -> numbers currently shown
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function board(id) { return C.boards.filter(function (b) { return b.id === id; })[0]; }
+  var FILL = { R: '#EB090A', Y: '#F2B705', B: '#2575CE' };
+  // A small toy cube, drawn like the cubes on the boards
+  function cube(c, cls) {
+    return '<svg class="' + (cls || 'cube') + '" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8" fill="' + FILL[c] + '"/>' +
+      '<rect x="2" y="2" width="36" height="36" rx="8" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/>' +
+      '<rect x="8" y="7" width="24" height="6" rx="3" fill="#fff" opacity=".45"/><rect x="2" y="30" width="36" height="8" rx="4" fill="#000" opacity=".12"/></svg>';
+  }
+  function cubeRow(n, start) { var o = '', k = 'RYB'; for (var i = 0; i < n; i++) o += cube(k[(i + (start || 0)) % 3]); return o; }
+
+  function home() {
+    document.title = 'Connectrio Maths at Home';
+    return '<section class="hero">' +
+      '<span class="float f1">' + cube('R') + '</span><span class="float f2">' + cube('Y') + '</span><span class="float f3">' + cube('B') + '</span>' +
+      '<img class="logo" src="assets/logo.png" alt="Connectrio" width="268" height="73">' +
+      '<h1 aria-label="' + esc(C.home.title) + '">' + C.home.title.split(' ').map(function (w, i) { return '<span class="tile t-' + 'RYB'[i % 3] + '" aria-hidden="true">' + esc(w) + '</span>'; }).join(' ') + '</h1>' +
+      '<p>' + esc(C.home.line) + '</p></section>' +
+      '<ul class="boards">' + C.boards.map(function (b) {
+        return '<li><a class="board-card c-' + b.colour + '" href="#' + b.id + '">' +
+          '<span class="thumb ' + (/^(tenframes|array)$/.test(b.diagram) ? 'port' : 'land') + '">' + CX.blankBoard(b.diagram, '') + '</span>' +
+          '<span class="name">' + esc(b.name) + '</span>' + cube(b.colour, 'cube badge') + '</a></li>';
+      }).join('') + '</ul>' +
+      '<details class="safety"><summary>Safety and privacy</summary>' +
+      C.safety.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
+      '<p>' + esc(C.privacy) + '</p></details>';
+  }
+
+  function idea(b, it, n) {
+    var key = it.act, a = ACTS[key];
+    var ds;
+    if (it.examples) ds = (params[key] || it.examples).map(function (ex) { return CX.resolve(a, ex).d[it.show[0]]; });
+    else { var res = CX.resolve(a, params[key] || a.example); ds = it.show.map(function (i) { return res.d[i]; }).filter(Boolean); }
+    var pics = ds.map(function (d, k, arr) {
+      return '<figure>' + (arr.length > 1 && !it.examples ? '<span class="step">' + (k + 1) + '</span>' : '') +
+        '<div class="paper">' + CX.render(d.spec) + '</div>' +
+        '<figcaption>' + esc(d.cap) + '</figcaption></figure>';
+    });
+    var k = 'RYB'[('RYB'.indexOf(b.colour) + n - 1) % 3];
+    return '<article class="idea k-' + k + '" id="i-' + key + '">' +
+      '<h2 class="idea-head"><span class="num n-' + k + '">' + n + '</span>' + esc(it.title) + '</h2><div class="idea-body">' +
+      '<div class="pics' + (pics.length > 1 ? ' many' : '') + '"' + (pics.length > 1 ? ' tabindex="0" role="region" aria-label="' + esc(it.title) + ', ' + pics.length + (it.examples ? ' examples"' : ' steps"') : '') + '>' + pics.join('') + '</div>' +
+      (pics.length > 1 ? '<p class="swipe" aria-hidden="true">' + (it.examples ? 'Swipe for the next number →' : 'Swipe for each step →') + '</p>' : '') +
+      '<div class="ask"><span class="ask-face" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F2B705"/><circle cx="14" cy="17" r="2.6" fill="#1B2540"/><circle cx="26" cy="17" r="2.6" fill="#1B2540"/><path d="M12.5 24c2 4 13 4 15 0" fill="none" stroke="#1B2540" stroke-width="2.6" stroke-linecap="round"/></svg></span>' +
+      '<p class="bubble"><strong>' + esc(C.ask) + '</strong>' + esc(it.ask) + '</p></div>' +
+      '<button type="button" class="again" data-again="' + key + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/></svg>' +
+      'New numbers</button></div></article>';
+  }
+
+  function boardPage(b) {
+    document.title = b.name + ': Connectrio Maths at Home';
+    return '<a class="back" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All boards</a>' +
+      '<header class="board-head h-' + b.colour + '">' +
+      '<span class="thumb ' + (/^(tenframes|array)$/.test(b.diagram) ? 'port' : 'land') + '">' + CX.blankBoard(b.diagram, '') + '</span>' +
+      '<div><h1 tabindex="-1">' + esc(b.name) + '</h1><p>' + esc(b.how) + '</p></div></header>' +
+      b.ideas.map(function (it, i) { return idea(b, it, i + 1); }).join('') +
+      '<a class="home-btn" href="#home">' + cube('B') + 'Pick another board</a>';
+  }
+
+  function route() {
+    var id = (location.hash || '#home').slice(1), b = board(id);
+    view.innerHTML = b ? boardPage(b) : home();
+    document.body.className = b ? 'on-board' : 'on-home';
+    window.scrollTo(0, 0);
+    if (b) view.querySelector('h1').focus({ preventScroll: true });
+  }
+
+  view.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-again]'); if (!btn) return;
+    var key = btn.getAttribute('data-again'), a = ACTS[key], m = CX.models[a.model];
+    var cur = JSON.stringify(params[key] || a.example), p, n = 0;
+    var it0 = board((location.hash || '').slice(1)).ideas.filter(function (x) { return x.act === key; })[0];
+    if (it0.ranges) { // one new number from each range, e.g. a teen number and a number in the twenties
+      cur = JSON.stringify(params[key] || it0.examples);
+      do { p = it0.ranges.map(function (rg) { return { n: rg[0] + Math.floor(Math.random() * (rg[1] - rg[0] + 1)) }; }); n++; } while (JSON.stringify(p) === cur && n < 30);
+    } else do { p = m.gen(Math.random); n++; } while (JSON.stringify(p) === cur && n < 30);
+    params[key] = p;
+    var b = board((location.hash || '').slice(1)), it = b.ideas.filter(function (x) { return x.act === key; })[0];
+    var art = document.getElementById('i-' + key), tmp = document.createElement('div');
+    tmp.innerHTML = idea(b, it, b.ideas.indexOf(it) + 1);
+    tmp.firstChild.querySelector('.pics').classList.add('fresh');
+    art.replaceWith(tmp.firstChild);
+    document.querySelector('#i-' + key + ' .again').focus();
+  });
+
+  window.addEventListener('hashchange', route);
+  route();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
