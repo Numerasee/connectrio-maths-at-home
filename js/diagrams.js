@@ -189,7 +189,7 @@
     });
     var h = 40 + rowsMax * (s + gap) + 14;
     var frame = '<rect x="' + cols[0].x + '" y="' + (y + 8) + '" width="' + (cols[cols.length - 1].x + cols[cols.length - 1].w - cols[0].x) + '" height="' + (h - 8) + '" rx="18" fill="#F4F1EA" stroke="#D9D3C5" stroke-width="2" stroke-dasharray="10 8"/>' +
-      '<text x="' + (cols[0].x + 14) + '" y="' + (y + 32) + '" font-family="Nunito, Arial, sans-serif" font-weight="700" font-size="22" fill="#55607A">Below the board</text>';
+      '<text x="' + (cols[0].x + 14) + '" y="' + (y + 32) + '" font-family="Nunito, Arial, sans-serif" font-weight="700" font-size="22" fill="#55607A">Waiting to be added</text>';
     return { svg: '<g class="below">' + frame + o + '</g>', h: h + 10 };
   }
   function tuBoard(spec, opt) {
@@ -291,7 +291,7 @@
       case 'tu':
         d.push('Tens space: ' + CX.util.cubes(spec.t, 'R') + '. Units space: ' + CX.util.cubes(spec.u, 'Y') + '. Cubes stand in towers of 5.');
         if (spec.newTen) d.push('The exchanged ten stands in its own tower in the Tens space.');
-        if (spec.below) d.push('Below the board, in the same columns: ' + CX.util.cubes(spec.below.t || 0, 'R') + ' and ' + CX.util.cubes(spec.below.u || 0, 'Y') + '.');
+        if (spec.below) d.push('Waiting to be added, below the board in the same columns: ' + CX.util.cubes(spec.below.t || 0, 'R') + ' and ' + CX.util.cubes(spec.below.u || 0, 'Y') + '.');
         if (spec.write) d.push('Digit boxes: tens ' + spec.write.t + ', units ' + spec.write.u + '.');
         break;
       case 'htu':

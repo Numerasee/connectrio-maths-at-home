@@ -469,7 +469,7 @@
       return {
         v: { n: n, t: t, u: u, k: k, t1: t + 1, after: n + k, eqBond: u + ' + ' + k + ' = 10', eq: n + ' + ' + k + ' = ' + (n + k) },
         d: [
-          { at: 'build', cap: n + ', with ' + k + ' more yellow ' + (k === 1 ? 'cube' : 'cubes') + ' ready', spec: tu(t, u, null, { beside: [rep('Y', k)], besideLabel: k === 1 ? '1 more unit' : k + ' more units' }) },
+          { at: 'build', cap: n + ' on the board. ' + k + ' more ' + (k === 1 ? 'unit waits' : 'units wait') + ' below the units column', spec: tu(t, u, null, { below: { t: 0, u: k } }) },
           { at: 'explore', cap: u + ' and ' + k + ' make 10 units. 10 yellow units are the same as 1 red ten. The units place can only show one digit, 0 to 9, so swap them', spec: tu(t, 10, false) },
           { at: 'explore', cap: 'Swap the 10 yellow units for 1 red ten. Now it is ' + (t + 1) + ' tens and 0 units, which we write as ' + (n + k), spec: tu(t + 1, 0) }
         ]
