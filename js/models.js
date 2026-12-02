@@ -519,11 +519,14 @@
     build: function (p) {
       var a = p.a, b = p.b, ta = Math.floor(a / 10), tb = Math.floor(b / 10), s = a + b, t = ta + tb;
       return {
-        v: { a: a, b: b, sum: s, ua: a % 10, ub: b % 10, t: t, t1: t + 1, eq: a + ' + ' + b + ' = ' + s },
+        v: { a: a, b: b, sum: s, ua: a % 10, ub: b % 10, t: t, t1: t + 1, eq: a + ' + ' + b + ' = ' + s,
+             tensAdd: tb ? ((ta + 1) * 10) + ' + ' + (tb * 10) + ' = ' + s : '' },
+        // units first, then swap, then the tens (the order of a written column sum)
         d: [
           { at: 'build', cap: a + ' on the board, ' + b + ' beside it', spec: tu(ta, a % 10, false, { beside: tuBeside(b), besideLabel: b + ' ready to add' }) },
-          { at: 'explore', cap: 'Pushed together: ' + t + ' tens and 10 units', spec: tu(t, 10, false) },
-          { at: 'explore', cap: 'Exchange 10 units for 1 ten: ' + s, spec: tu(t + 1, 0) }
+          { at: 'explore', cap: 'Units first: ' + (a % 10) + ' and ' + (b % 10) + ' make 10 units' + (tb ? '. The ' + (tb === 1 ? 'ten waits' : tb + ' tens wait') + ' beside the board' : ''), spec: tu(ta, 10, false, tb ? { beside: [rep('R', tb)], besideLabel: (tb === 1 ? '1 ten' : tb + ' tens') + ' to add next' } : {}) },
+          { at: 'explore', cap: 'Swap the 10 units for 1 ten', spec: tu(ta + 1, 0, false, tb ? { beside: [rep('R', tb)], besideLabel: (tb === 1 ? '1 ten' : tb + ' tens') + ' to add next' } : {}) },
+          { at: 'explore', cap: 'Then the tens: ' + (t + 1) + ' tens and 0 units make ' + s, spec: tu(t + 1, 0) }
         ]
       };
     }
