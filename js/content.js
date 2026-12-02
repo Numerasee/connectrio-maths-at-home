@@ -31,7 +31,7 @@ window.CX_PARENTS = {
       ideas: [
         { act: 'ppw-01', title: 'Split it up', show: [0, 1], ask: 'Can you split it a different way? What is the new calculation?',
           sums: ['? + ? = {whole}', '{a} + {b} = {whole}\n{famSwap}\n{eqTake}\n{famTake}'] },
-        { act: 'ppw-04', title: 'Find the missing part', show: [0, 1, 2], sums: ['{eqQ}', '{eqTen}', '{eq}\n{eqOver}\n{eqParts}'], ask: 'Start at the part you know. How many more to make 10? Then how many more to the whole?' },
+        { act: 'ppw-04', title: 'Find the missing part', show: [0, 1, 2], sums: ['{eqQ}', '{eqTen}', '{eq}'], ask: 'Start at the part you know. How many more to make 10? Then how many more to the whole?' },
         { act: 'ppw-10', title: 'Each cube is 0.1', show: [1, 2], sums: ['{da} + {db} = ?', '{eq}\n{eqSub}'], ask: 'If one cube is 0.1, what are ten cubes worth?' },
         { act: 'ppw-11', title: 'Each cube is 10%', show: [0, 1], sums: ['{eqQ}', '{eq}\n{eqSub}'], ask: 'Ten cubes make 100%. What is the missing part?' }
       ] },

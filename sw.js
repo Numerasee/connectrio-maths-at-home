@@ -1,6 +1,6 @@
 /* Connectrio Maths at Home (parents' edition): offline support.
    Change VERSION whenever you upload new files, so families get the update. */
-var VERSION = 'cxp-v26';
+var VERSION = 'cxp-v27';
 var SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/content.js', 'js/acts.js', 'js/models.js', 'js/diagrams.js', 'js/app.js',
