@@ -182,7 +182,7 @@
       return {
         v: { a: a, b: b, fill: fill, rest: rest, sum: s,
              eq: a + ' + ' + b + ' = ' + s,
-             eqSteps: a + ' + ' + fill + ' + ' + rest + ' = 10 + ' + rest + ' = ' + s },
+             eqBridge: a + ' + ' + fill + ' = 10', eqOver: '10 + ' + rest + ' = ' + s }, // one equals sign per sum
         d: [
           { at: 'build', cap: a + ' red cubes, with ' + b + ' yellow cubes ready', spec: { type: 'tenframes', frames: [rep('R', a), ''], beside: [rep('Y', b)], besideLabel: b + ' yellow cubes ready to add' } },
           { at: 'explore', cap: a + ' red + ' + b + ' yellow: ' + fill + ' yellow finish the first frame, ' + rest + ' go in the next', spec: { type: 'tenframes', frames: [rep('R', a) + rep('Y', fill), rep('Y', rest)] } }

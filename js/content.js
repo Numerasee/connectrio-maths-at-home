@@ -22,7 +22,7 @@ window.CX_PARENTS = {
           sums: ['{eqFive}', '{eqAlt}'] },
         { act: 'tf-03', title: 'Number bonds to 10', show: [0, 1], ask: 'How many spaces are empty? Fill them with a new colour. Which two numbers make 10?' },
         { act: 'tf-06', title: 'Crossing ten', show: [0, 1], ask: 'Fill the first frame. How many are left over? So what is the answer?',
-          sums: ['{a} + {b} = ?', '{a} + {b} = {sum}\n{a} + {fill} + {rest} = 10 + {rest} = {sum}'] },
+          sums: ['{a} + {b} = ?', '{a} + {b} = {sum}\n{eqBridge}\n{eqOver}'] },
         { act: 'tf-07', title: 'Numbers to thirty', show: [0], ask: 'Count the full frames in tens: 10, 20… then count on. How many more?',
           examples: [{ n: 14 }, { n: 23 }], ranges: [[11, 19], [21, 29]] }
       ] },
