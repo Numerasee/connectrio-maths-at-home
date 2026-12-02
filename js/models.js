@@ -105,13 +105,20 @@
      BOARD 1 — TEN FRAMES
      =================================================================== */
   M.tf_make_number = {
-    gen: function (r) { return { n: ri(r, 1, 10) }; },
+    gen: function (r) { return { n: ri(r, 6, 9) }; },
     build: function (p) {
-      var n = p.n;
-      var five = n < 5 ? (5 - n) + ' fewer than five (one full row)' : n === 5 ? 'exactly five: one full row' : n === 10 ? 'two full rows of five: a full ten frame' : 'one full row of five and ' + (n - 5) + ' more';
+      var n = p.n, over = n - 5, dbl = Math.floor(n / 2), odd = n % 2;
+      var five = 'one full row of five and ' + over + ' more';
+      // another way: a block of pairs (a double), plus one more if the number is odd
+      var top = rep('R', dbl) + rep('Y', odd), alt = top + rep('.', 5 - top.length) + rep('R', dbl);
+      var altCap = 'Another way: ' + dbl + ' and ' + dbl + ' make ' + (2 * dbl) + (odd ? ', and 1 more makes ' + n + ' (' + (2 * dbl) + ' + 1)' : ' (double ' + dbl + ')');
       return {
-        v: { n: n, toTen: 10 - n, fiveRel: five, cubesN: cubes(n, 'R') },
-        d: [{ at: 'build', cap: n + ' red cubes on the first ten frame', spec: { type: 'tenframes', frames: [rep('R', n)] } }]
+        v: { n: n, over: over, dbl: dbl, pairs: 2 * dbl, toTen: 10 - n, fiveRel: five, cubesN: cubes(n, 'R'),
+             eqFive: n + ' = 5 + ' + over, eqAlt: n + ' = ' + dbl + ' + ' + dbl + (odd ? ' + 1' : '') },
+        d: [
+          { at: 'build', cap: n + ' is 5 and ' + over + ' more: a full row of 5 red and ' + over + ' yellow', spec: { type: 'tenframes', frames: [rep('R', 5) + rep('Y', over)] } },
+          { at: 'explore', cap: altCap, spec: { type: 'tenframes', frames: [alt] } }
+        ]
       };
     }
   };
@@ -1148,7 +1155,7 @@
     switch (spec.type) {
       case 'tenframes':
         if (spec.frames.length > L.tenFrames) e.push('more than 3 ten frames');
-        spec.frames.forEach(function (f, i) { if (f.length > 10) e.push('frame ' + (i + 1) + ' has ' + f.length + ' cubes'); if (/[^RYB]/.test(f)) e.push('bad frame string'); });
+        spec.frames.forEach(function (f, i) { if (f.length > 10) e.push('frame ' + (i + 1) + ' has ' + f.length + ' cubes'); if (/[^RYB.]/.test(f)) e.push('bad frame string'); });
         break;
       case 'ppw':
         ['left', 'right'].forEach(function (k) { if ((spec[k].cubes || '').length > L.ppwPart) e.push(k + ' part holds more than ' + L.ppwPart + ' cubes flat'); });

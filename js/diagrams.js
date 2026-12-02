@@ -125,6 +125,7 @@
       for (var i = 1; i < 5; i++) o += '<line x1="' + (TF.x + i * TF.cell) + '" y1="' + y + '" x2="' + (TF.x + i * TF.cell) + '" y2="' + (y + TF.h) + '" stroke="#111" stroke-width="2.83"/>';
       o += '<line x1="' + TF.x + '" y1="' + (y + TF.cell) + '" x2="' + (TF.x + TF.w) + '" y2="' + (y + TF.cell) + '" stroke="#111" stroke-width="2.83"/>';
       for (var k = 0; k < str.length; k++) {
+        if (str[k] === '.') continue; // '.' leaves a square empty, for other arrangements
         var c = k % 5, r = Math.floor(k / 5), s = TF.cell - 6; // a cube is exactly one square
         o += cube(TF.x + c * TF.cell + (TF.cell - s) / 2, y + r * TF.cell + (TF.cell - s) / 2, s, str[k]);
       }
@@ -257,7 +258,7 @@
     var d = [];
     switch (spec.type) {
       case 'tenframes':
-        spec.frames.forEach(function (f, i) { d.push('Ten frame ' + (i + 1) + ': ' + cubeList(f) + (f.length < 10 ? ', ' + (10 - f.length) + ' empty ' + (10 - f.length === 1 ? 'space' : 'spaces') : ', full') + '.'); });
+        spec.frames.forEach(function (f, i) { var m = f.replace(/\./g, '').length; d.push('Ten frame ' + (i + 1) + ': ' + cubeList(f) + (m < 10 ? ', ' + (10 - m) + ' empty ' + (10 - m === 1 ? 'space' : 'spaces') : ', full') + '.'); });
         break;
       case 'ppw':
         [['left', 'First part'], ['right', 'Second part'], ['whole', 'Whole']].forEach(function (p) {
