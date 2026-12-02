@@ -38,7 +38,7 @@ window.CX_PARENTS = {
     { id: 'tens-units', name: 'Tens and Units', diagram: 'tu', colour: 'R',
       how: 'Red cubes are tens. Yellow cubes are units. Build the number, then write the digits in the boxes underneath.',
       ideas: [
-        { act: 'tu-01', title: 'Build a number', show: [0], sums: ['{eq}'], ask: 'What is each red cube worth? And each yellow one?' },
+        { act: 'tu-01', title: 'Build a number', show: [0], sums: ['{eq}'], challenge: ['Ask your child to build', '{n}'], ask: 'Build it first, then check. What is each red cube worth? And each yellow one?' },
         { act: 'tu-04', title: 'Swap ten units for a ten', show: [0, 1, 2], sums: ['{n} + 1 = ?', '', '{n} + 1 = {after}'],
           why: ['Why swap?', 'Each box can only show one digit, 0 to 9. So when there are 10 units, swap them for 1 ten. It is still the same amount. This is the exchange your child will use in written sums.'],
           ask: 'You have ten units. Can you swap them for one ten? Is it still the same number?' },
@@ -47,7 +47,7 @@ window.CX_PARENTS = {
     { id: 'hundreds-tens-units', name: 'Hundreds, Tens and Units', diagram: 'htu', colour: 'B',
       how: 'Blue cubes are hundreds, red are tens and yellow are units. Build the number, then write each digit in its box.',
       ideas: [
-        { act: 'htu-01', title: 'Build a big number', show: [0], sums: ['{eq}'], ask: 'What is each colour worth?' },
+        { act: 'htu-01', title: 'Build a big number', show: [0], sums: ['{eq}'], challenge: ['Ask your child to build', '{n}'], ask: 'Build it first, then check. What is each colour worth?' },
         { act: 'htu-04', title: 'When a column is empty', show: [0, 1], sums: ['{eq}', '{eq2}'], ask: 'Why do we write 0 in the tens box?' },
         { act: 'htu-07', title: 'Swap a hundred for ten tens', show: [0, 1, 2], sums: ['{sumQ}', '', '{eq}'], ask: 'There are no tens. What could you swap?' }
       ] },

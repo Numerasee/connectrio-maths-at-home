@@ -39,6 +39,8 @@
       '<p>' + esc(C.privacy) + '</p></details>';
   }
 
+  function fill(t, r) { return t.replace(/\{(\w+)\}/g, function (m, v) { return r.v[v]; }); }
+
   function idea(b, it, n) {
     var key = it.act, a = ACTS[key];
     var ds, res;
@@ -48,7 +50,7 @@
     // optional written calculation under each picture, as it would look in homework ({a}, {sum}… come from the activity)
     function sum(k) {
       var t = it.sums && it.sums[k], rv = resAt[k] || res; if (!t || !rv) return '';
-      var lines = t.split('\n').map(function (line) { return line.replace(/\{(\w+)\}/g, function (m, v) { return rv.v[v]; }); }).filter(Boolean);
+      var lines = t.split('\n').map(function (line) { return fill(line, rv); }).filter(Boolean);
       return '<p class="sum">' + lines.map(function (line, i) { return '<span class="' + (i ? 'sub' : 'main') + '">' + esc(line) + '</span>'; }).join('') + '</p>';
     }
     var pics = ds.map(function (d, k, arr) {
@@ -60,8 +62,12 @@
     return '<article class="idea k-' + k + '" id="i-' + key + '">' +
       '<h2 class="idea-head"><span class="num n-' + k + '">' + n + '</span>' + esc(it.title) + '</h2><div class="idea-body">' +
       (it.why ? '<p class="why"><strong>' + esc(it.why[0]) + '</strong> ' + calc(it.why[1]) + '</p>' : '') +
+      // a challenge first: your child builds the number, then the picture is shown to check
+      (it.challenge ? '<div class="challenge"><p>' + esc(it.challenge[0]) + '</p><span class="big">' + esc(fill(it.challenge[1], res)) + '</span>' +
+        '<button type="button" class="again check" data-reveal>Check with the picture</button></div><div class="reveal" hidden>' : '') +
       '<div class="pics' + (pics.length > 1 ? ' many' : '') + '"' + (pics.length > 1 ? ' tabindex="0" role="region" aria-label="' + esc(it.title) + ', ' + pics.length + (it.examples ? ' examples"' : ' steps"') : '') + '>' + pics.join('') + '</div>' +
       (pics.length > 1 ? '<p class="swipe" aria-hidden="true">' + (it.examples ? 'Swipe for the next number →' : 'Swipe for each step →') + '</p>' : '') +
+      (it.challenge ? '</div>' : '') +
       '<div class="ask"><span class="ask-face" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F2B705"/><circle cx="14" cy="17" r="2.6" fill="#1B2540"/><circle cx="26" cy="17" r="2.6" fill="#1B2540"/><path d="M12.5 24c2 4 13 4 15 0" fill="none" stroke="#1B2540" stroke-width="2.6" stroke-linecap="round"/></svg></span>' +
       '<p class="bubble"><strong>' + esc(C.ask) + '</strong>' + calc(it.ask) + '</p></div>' +
       '<button type="button" class="again" data-again="' + key + '">' +
@@ -87,7 +93,8 @@
   function fitSums(root) {
     [].forEach.call((root || view).querySelectorAll('.sum span'), function (s) {
       s.style.fontSize = '';
-      var box = s.parentNode, max = box.clientWidth - 20, size = parseFloat(getComputedStyle(s).fontSize);
+      var box = s.parentNode; if (!box.clientWidth) return; // hidden until revealed
+      var max = box.clientWidth - 20, size = parseFloat(getComputedStyle(s).fontSize);
       while (s.getBoundingClientRect().width > max && size > 11) { size -= 1; s.style.fontSize = size + 'px'; }
     });
   }
@@ -103,6 +110,13 @@
   }
 
   view.addEventListener('click', function (e) {
+    var chk = e.target.closest('[data-reveal]');
+    if (chk) {
+      var card = chk.closest('.idea'); card.querySelector('.reveal').hidden = false;
+      chk.closest('.challenge').classList.add('done'); chk.style.display = 'none'; fitSums(card);
+      var f = card.querySelector('.reveal .pics'); f.classList.add('fresh'); f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true });
+      return;
+    }
     var btn = e.target.closest('[data-again]'); if (!btn) return;
     var key = btn.getAttribute('data-again'), a = ACTS[key], m = CX.models[a.model];
     var cur = JSON.stringify(params[key] || a.example), p, n = 0;
