@@ -16,10 +16,10 @@ window.CX_PARENTS = {
   privacy: 'This site collects no information about you or your child. No accounts, no tracking.',
   boards: [
     { id: 'ten-frames', name: 'Ten Frames', diagram: 'tenframes', colour: 'R',
-      how: 'Ten frames help children see numbers instead of counting one by one. Each frame holds 10, in two rows of 5, so 7 looks like 5 and 2 more, and the empty spaces show how many more make 10. Fill the top row first, left to right.',
+      how: 'Ten frames help children see numbers instead of counting one by one. Each frame holds 10, in two rows of 5, so 7 looks like 5 and 2 more. The empty spaces show its number bond to 10: 7 and 3 make 10. Fill the top row first, left to right.',
       ideas: [
         { act: 'tf-01', title: 'Make a number', show: [0], ask: 'How many cubes? How many more would make ten?' },
-        { act: 'tf-03', title: 'Make ten', show: [0, 1], ask: 'How many spaces are empty? Fill them with a new colour.' },
+        { act: 'tf-03', title: 'Number bonds to 10', show: [0, 1], ask: 'How many spaces are empty? Fill them with a new colour. Which two numbers make 10?' },
         { act: 'tf-06', title: 'Crossing ten', show: [0, 1], ask: 'Fill the first frame. How many are left over?' },
         { act: 'tf-07', title: 'Numbers to thirty', show: [0], ask: 'Count the full frames in tens: 10, 20… then count on. How many more?',
           examples: [{ n: 14 }, { n: 23 }], ranges: [[11, 19], [21, 29]] }

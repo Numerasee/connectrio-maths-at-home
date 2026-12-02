@@ -135,7 +135,7 @@
         v: { a: a, b: b, eq: a + ' + ' + b + ' = 10', eq2: b + ' + ' + a + ' = 10' },
         d: [
           { at: 'build', cap: a + ' red cubes. ' + b + ' spaces to fill', spec: { type: 'tenframes', frames: [rep('R', a)] } },
-          { at: 'reveal', cap: a + ' red and ' + b + ' yellow make ten', spec: { type: 'tenframes', frames: [rep('R', a) + rep('Y', b)] } }
+          { at: 'reveal', cap: a + ' red and ' + b + ' yellow make 10 (' + a + ' + ' + b + ' = 10)', spec: { type: 'tenframes', frames: [rep('R', a) + rep('Y', b)] } }
         ]
       };
     }
