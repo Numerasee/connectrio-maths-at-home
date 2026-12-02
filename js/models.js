@@ -525,7 +525,7 @@
         // units first, then swap, then the tens (the order of a written column sum)
         d: [
           { at: 'build', cap: a + ' on the board, ' + b + ' beside it', spec: tu(ta, a % 10, false, { beside: tuBeside(b), besideLabel: b + ' ready to add' }) },
-          { at: 'explore', cap: 'Units first: ' + (a % 10) + ' and ' + (b % 10) + ' make 10 units' + (tb ? '. The ' + (tb === 1 ? 'ten waits' : tb + ' tens wait') + ' beside the board' : ''), spec: tu(ta, 10, false, tb ? { beside: [rep('R', tb)], besideLabel: (tb === 1 ? '1 ten' : tb + ' tens') + ' to add next' } : {}) },
+          { at: 'explore', cap: 'Units first: ' + (a % 10) + ' and ' + (b % 10) + ' make 10 units', spec: tu(ta, 10, false, tb ? { beside: [rep('R', tb)], besideLabel: (tb === 1 ? '1 ten' : tb + ' tens') + ' to add next' } : {}) },
           { at: 'explore', cap: 'Swap the 10 units for 1 ten', spec: tu(ta + 1, 0, false, tb ? { beside: [rep('R', tb)], besideLabel: (tb === 1 ? '1 ten' : tb + ' tens') + ' to add next' } : {}) },
           { at: 'explore', cap: 'Then the tens: ' + (t + 1) + ' tens and 0 units make ' + s, spec: tu(t + 1, 0) }
         ]

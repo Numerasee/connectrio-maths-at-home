@@ -40,7 +40,6 @@ window.CX_PARENTS = {
       ideas: [
         { act: 'tu-01', title: 'Build a number', show: [0], sums: ['{eq}'], challenge: ['Ask your child to build', '{n}'], ask: 'Build it first, then check. What is each red cube worth? And each yellow one?' },
         { act: 'tu-04', title: 'Swap ten units for a ten', show: [0, 1, 2], sums: ['{n} + {k} = ?', '10 units = 1 ten\n{eqBond}', '{eq}'],
-          why: ['Why swap?', '10 units are the same as 1 ten. Each place can only show one digit, 0 to 9, so when there are 10 units, swap them for 1 ten. The number does not change. This is the exchange your child will use in written sums.'],
           ask: 'How many more units make 10? Add them, then swap the 10 units for one ten. Is it still the same number?' },
         { act: 'tu-07', title: 'Add and swap', show: [0, 1, 2, 3], sums: ['{a} + {b} = ?', '{ua} + {ub} = 10', '10 units = 1 ten', '{eq}\n{tensAdd}'], ask: 'Add the units first. Do they make 10? Swap them for a ten, then add the tens.' }
       ] },
