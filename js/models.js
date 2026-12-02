@@ -492,7 +492,7 @@
         : 'both have ' + ta + ' tens, so we compare the units: ' + (big % 10) + ' units is more than ' + (small % 10);
       return {
         v: { a: a, b: b, big: big, small: small, why: why, eqGt: big + ' > ' + small, eqLt: small + ' < ' + big },
-        d: [{ at: 'build', cap: a + ' on the board, ' + b + ' built beside it', spec: tu(ta, a % 10, null, { beside: tuBeside(b), besideLabel: b + ' beside the board (red tens, yellow units)' }) }]
+        d: [{ at: 'build', cap: a + ' on the board. ' + b + ' below it, in the same columns', spec: tu(ta, a % 10, null, { below: { t: tb, u: b % 10, label: b + ', lined up below' } }) }]
       };
     }
   };
@@ -505,7 +505,7 @@
       var x = p.x, y = p.y, a = x * 10 + y, b = y * 10 + x, big = Math.max(a, b), small = Math.min(a, b);
       return {
         v: { x: x, y: y, a: a, b: b, big: big, small: small, diff: big - small, eqDiff: big + ' − ' + small + ' = ' + (big - small), eqGt: big + ' > ' + small },
-        d: [{ at: 'build', cap: a + ' on the board, ' + b + ' beside it', spec: tu(x, y, null, { beside: tuBeside(b), besideLabel: b + ' beside the board' }) }]
+        d: [{ at: 'build', cap: a + ' on the board. ' + b + ' below it, in the same columns', spec: tu(x, y, null, { below: { t: y, u: x, label: b + ', lined up below' } }) }]
       };
     }
   };
@@ -604,7 +604,7 @@
   /* ===================================================================
      BOARD 4 — HUNDREDS, TENS AND UNITS (blue = 100, red = 10, yellow = 1)
      Each building space fits 6 cubes flat (2 across x 3 down), so
-     examples use digits 0–6. Exchanges use the table beside the board.
+     examples use digits 0–6. Exchanges use the table below the board, under the right column.
      =================================================================== */
   function htu(n, write, extra) {
     var d = digits(n);
@@ -703,8 +703,8 @@
           v: { n: p.n, h: x.h, t: x.t, u: x.u, add: add, res: res, from: 'units', to: 'ten', eq: p.n + ' + ' + add + ' = ' + res, sumQ: p.n + ' + ' + add + ' = ?',
                story: 'Add ' + add + ' more units to ' + p.n + '. Now there are ten units, so exchange them for one ten.' },
           d: [
-            { at: 'build', cap: p.n + ', with ' + add + ' more yellow cubes ready', spec: htu(p.n, null, { beside: [rep('Y', add)], besideLabel: add + ' more units' }) },
-            { at: 'explore', cap: 'Gather the ten units beside the board', spec: htu(x.h * 100 + x.t * 10, false, { u: 0, beside: [rep('Y', 10)], besideLabel: 'Ten units in two rows of five', besidePart: true }) },
+            { at: 'build', cap: p.n + '. ' + add + ' more units wait below the units column', spec: htu(p.n, null, { below: { u: add } }) },
+            { at: 'explore', cap: 'Gather all ten units below the units column', spec: htu(x.h * 100 + x.t * 10, false, { u: 0, below: { u: 10, part: true, label: 'Ten units, ready to exchange' } }) },
             { at: 'explore', cap: 'Exchanged for one ten: ' + res, spec: htu(res) }
           ]
         };
@@ -715,8 +715,8 @@
              story: 'Take ' + (p.k * 10) + ' away from ' + p.n + '. There are no tens, so exchange one hundred for ten tens first.' },
         d: [
           { at: 'build', cap: p.n + ': no tens to take away', spec: htu(p.n) },
-          { at: 'explore', cap: 'Exchange 1 hundred for 10 tens (beside the board): still ' + p.n, spec: htu(p.n, false, { h: x.h - 1, t: 0, beside: [rep('R', 10)], besideLabel: 'Ten tens in two rows of five', besidePart: true }) },
-          { at: 'explore', cap: 'Take away ' + p.k + ' tens: ' + after + ' is left', spec: htu(p.n, false, { h: x.h - 1, t: 0, beside: [rep('R', 10 - p.k)], besideLabel: (10 - p.k) + ' tens left beside the board', besidePart: true }) }
+          { at: 'explore', cap: 'Exchange 1 hundred for 10 tens, below the tens column: still ' + p.n, spec: htu(p.n, false, { h: x.h - 1, t: 0, below: { t: 10, part: true, label: '1 hundred exchanged for 10 tens' } }) },
+          { at: 'explore', cap: 'Take away ' + p.k + ' tens: ' + after + ' is left', spec: htu(p.n, false, { h: x.h - 1, t: 0, below: { t: 10 - p.k, part: true, label: (10 - p.k) + ' tens left' } }) }
         ]
       };
     }
@@ -1132,12 +1132,13 @@
     switch (spec.type) {
       case 'tenframes': spec.frames.forEach(function (f) { countStr(f, c); }); break;
       case 'ppw': ['left', 'right', 'whole'].forEach(function (k) { countStr(spec[k].cubes, c); }); break;
-      case 'tu': c.R += spec.t + (spec.newTen || 0); c.Y += spec.u; if (spec.below) { c.R += spec.below.t || 0; c.Y += spec.below.u || 0; } break;
+      case 'tu': c.R += spec.t + (spec.newTen || 0); c.Y += spec.u; break;
       case 'htu': c.B += spec.h; c.R += spec.t; c.Y += spec.u; break;
       case 'array': (spec.rows || []).forEach(function (r) { countStr(r, c); }); break;
       case 'bdw': (spec.build || []).forEach(function (g) { countStr(g, c); }); break;
     }
     (spec.beside || []).forEach(function (g) { countStr(g, c); });
+    if (spec.below) { c.B += spec.below.h || 0; c.R += spec.below.t || 0; c.Y += spec.below.u || 0; }
     return c;
   };
 
@@ -1187,7 +1188,7 @@
       case 'htu':
         if (spec.h > L.htuSpace || spec.t > L.htuSpace || spec.u > L.htuSpace) e.push('HTU space holds at most ' + L.htuSpace + ' cubes flat');
         if (spec.write) {
-          var besideR = 0, besideY = 0; (spec.besidePart ? spec.beside || [] : []).forEach(function (g) { besideR += countStr(g).R; besideY += countStr(g).Y; });
+          var bp = spec.below && spec.below.part ? spec.below : {}, besideR = bp.t || 0, besideY = bp.u || 0;
           if (num(spec.write.h) && +spec.write.h !== spec.h) e.push('hundreds digit does not match');
           if (num(spec.write.t) && +spec.write.t !== spec.t + besideR) e.push('tens digit does not match');
           if (num(spec.write.u) && +spec.write.u !== spec.u + besideY) e.push('units digit does not match');

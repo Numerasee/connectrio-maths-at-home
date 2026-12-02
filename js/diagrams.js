@@ -177,19 +177,23 @@
     var top = opt.full ? 0 : 55, b = spec.below ? belowBoard(spec.below, cols) : beside(spec, 40, 595.28, 760, 70);
     return wrap([0, top, 841.89, 595.28 - top + b.h], o + b.svg, opt.label);
   }
-  /* The number being added waits on the table below the board, in the same columns,
-     so it lines up like a written column sum. Cubes lie flat in rows of 5. */
+  /* Cubes on the table below the board always sit under their own column (hundreds under
+     Hundreds, tens under Tens, units under Units), so they line up like a written column sum.
+     Cubes lie flat in rows of 5, sized so a row of 5 fits inside its column. */
   function belowBoard(below, cols) {
-    var s = 56, gap = 5, y = 595.28, o = '', rowsMax = 1;
+    var gap = 5, y = 595.28, o = '', rowsMax = 1;
+    var s = Math.min(56, (Math.min.apply(null, cols.map(function (c) { return c.w; })) - 24 - 4 * gap) / 5);
     cols.forEach(function (c) {
       var n = below[c.key] || 0; if (!n) return;
       var across = Math.min(n, 5), rows = Math.ceil(n / 5), w = across * (s + gap) - gap, x0 = c.x + (c.w - w) / 2;
       rowsMax = Math.max(rowsMax, rows);
-      for (var i = 0; i < n; i++) o += cube(x0 + (i % 5) * (s + gap), y + 40 + Math.floor(i / 5) * (s + gap), s, c.cube);
+      for (var i = 0; i < n; i++) o += cube(x0 + (i % 5) * (s + gap), y + 52 + Math.floor(i / 5) * (s + gap), s, c.cube);
+      // a faint guide under each column it uses, so the line-up is easy to see
+      o = '<rect x="' + (c.x + 6) + '" y="' + (y + 44) + '" width="' + (c.w - 12) + '" height="' + (rows * (s + gap) + 12) + '" rx="12" fill="none" stroke="' + c.stroke + '" stroke-width="3" stroke-opacity=".55" stroke-dasharray="8 7"/>' + o;
     });
-    var h = 40 + rowsMax * (s + gap) + 14;
+    var h = 52 + rowsMax * (s + gap) + 16;
     var frame = '<rect x="' + cols[0].x + '" y="' + (y + 8) + '" width="' + (cols[cols.length - 1].x + cols[cols.length - 1].w - cols[0].x) + '" height="' + (h - 8) + '" rx="18" fill="#F4F1EA" stroke="#D9D3C5" stroke-width="2" stroke-dasharray="10 8"/>' +
-      '<text x="' + (cols[0].x + 14) + '" y="' + (y + 32) + '" font-family="Nunito, Arial, sans-serif" font-weight="700" font-size="22" fill="#55607A">Waiting to be added</text>';
+      '<text x="' + (cols[0].x + 14) + '" y="' + (y + 32) + '" font-family="Nunito, Arial, sans-serif" font-weight="700" font-size="22" fill="#55607A">' + esc(below.label || 'Waiting to be added') + '</text>';
     return { svg: '<g class="below">' + frame + o + '</g>', h: h + 10 };
   }
   function tuBoard(spec, opt) {
@@ -291,13 +295,21 @@
       case 'tu':
         d.push('Tens space: ' + CX.util.cubes(spec.t, 'R') + '. Units space: ' + CX.util.cubes(spec.u, 'Y') + '. Cubes stand in towers of 5.');
         if (spec.newTen) d.push('The exchanged ten stands in its own tower in the Tens space.');
-        if (spec.below) d.push('Waiting to be added, below the board in the same columns: ' + CX.util.cubes(spec.below.t || 0, 'R') + ' and ' + CX.util.cubes(spec.below.u || 0, 'Y') + '.');
         if (spec.write) d.push('Digit boxes: tens ' + spec.write.t + ', units ' + spec.write.u + '.');
         break;
       case 'htu':
         d.push('Hundreds: ' + CX.util.cubes(spec.h, 'B') + '. Tens: ' + CX.util.cubes(spec.t, 'R') + '. Units: ' + CX.util.cubes(spec.u, 'Y') + '. Cubes stand in towers of 5.');
         if (spec.write) d.push('Digit boxes: ' + spec.write.h + ', ' + spec.write.t + ', ' + spec.write.u + '.');
         break;
+    }
+    if (spec.below) {
+      var bl = [];
+      if (spec.below.h) bl.push(CX.util.cubes(spec.below.h, 'B') + ' under Hundreds');
+      if (spec.below.t) bl.push(CX.util.cubes(spec.below.t, 'R') + ' under Tens');
+      if (spec.below.u) bl.push(CX.util.cubes(spec.below.u, 'Y') + ' under Units');
+      d.push((spec.below.label || 'Waiting to be added') + ', below the board in line with the columns: ' + bl.join(', ') + '.');
+    }
+    switch (spec.type) {
       case 'array':
         var rows = (spec.rows || []).filter(function (r) { return r.length; });
         if (rows.length) d.push('Array grid: ' + rows.length + ' rows of ' + rows[0].length + ' cubes. ' + rows.map(function (r, i) { return 'Row ' + (i + 1) + ': ' + cubeList(r); }).join('. ') + '.');
