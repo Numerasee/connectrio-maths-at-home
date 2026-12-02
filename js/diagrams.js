@@ -165,11 +165,32 @@
       o += rrect(c.x, 90.7, c.w, 365.7, 8.5, c.stroke);
       o += rrect(c.x, 467.7, c.w, 87.9, 8.5, c.stroke);
       var n = spec[c.key] || 0, str = new Array(n + 1).join(c.cube);
-      o += towersInBox(str, c.x, 90.7, c.w, 365.7);
+      if (c.key === 't' && spec.newTen) {
+        // the exchanged ten stands in its own tower, apart from the tens already there (like the carried 1 in a written sum)
+        var split = c.w * 0.64, nx = c.x + split, nw = c.w - split;
+        o += towersInBox(str, c.x, 90.7, split, 365.7);
+        o += '<rect x="' + (nx + 8) + '" y="' + (90.7 + 365.7 - 62 * spec.newTen * 1 - 62 * 0.36 - 40) + '" width="' + (nw - 24) + '" height="' + (62 * spec.newTen + 62 * 0.36 + 30) + '" rx="14" fill="none" stroke="' + INK + '" stroke-width="4" stroke-dasharray="10 8"/>';
+        o += towersInBox(new Array(spec.newTen + 1).join(c.cube), nx, 90.7, nw - 10, 365.7);
+      } else o += towersInBox(str, c.x, 90.7, c.w, 365.7);
       if (spec.write && spec.write[c.key] !== undefined) o += ink(c.x + c.w / 2, 467.7 + 72, spec.write[c.key], 70);
     });
-    var top = opt.full ? 0 : 55, b = beside(spec, 40, 595.28, 760, 70);
+    var top = opt.full ? 0 : 55, b = spec.below ? belowBoard(spec.below, cols) : beside(spec, 40, 595.28, 760, 70);
     return wrap([0, top, 841.89, 595.28 - top + b.h], o + b.svg, opt.label);
+  }
+  /* The number being added waits on the table below the board, in the same columns,
+     so it lines up like a written column sum. Cubes lie flat in rows of 5. */
+  function belowBoard(below, cols) {
+    var s = 56, gap = 5, y = 595.28, o = '', rowsMax = 1;
+    cols.forEach(function (c) {
+      var n = below[c.key] || 0; if (!n) return;
+      var across = Math.min(n, 5), rows = Math.ceil(n / 5), w = across * (s + gap) - gap, x0 = c.x + (c.w - w) / 2;
+      rowsMax = Math.max(rowsMax, rows);
+      for (var i = 0; i < n; i++) o += cube(x0 + (i % 5) * (s + gap), y + 40 + Math.floor(i / 5) * (s + gap), s, c.cube);
+    });
+    var h = 40 + rowsMax * (s + gap) + 14;
+    var frame = '<rect x="' + cols[0].x + '" y="' + (y + 8) + '" width="' + (cols[cols.length - 1].x + cols[cols.length - 1].w - cols[0].x) + '" height="' + (h - 8) + '" rx="18" fill="#F4F1EA" stroke="#D9D3C5" stroke-width="2" stroke-dasharray="10 8"/>' +
+      '<text x="' + (cols[0].x + 14) + '" y="' + (y + 32) + '" font-family="Nunito, Arial, sans-serif" font-weight="700" font-size="22" fill="#55607A">Below the board</text>';
+    return { svg: '<g class="below">' + frame + o + '</g>', h: h + 10 };
   }
   function tuBoard(spec, opt) {
     return pvBoard(spec, opt, [
@@ -269,6 +290,8 @@
         break;
       case 'tu':
         d.push('Tens space: ' + CX.util.cubes(spec.t, 'R') + '. Units space: ' + CX.util.cubes(spec.u, 'Y') + '. Cubes stand in towers of 5.');
+        if (spec.newTen) d.push('The exchanged ten stands in its own tower in the Tens space.');
+        if (spec.below) d.push('Below the board, in the same columns: ' + CX.util.cubes(spec.below.t || 0, 'R') + ' and ' + CX.util.cubes(spec.below.u || 0, 'Y') + '.');
         if (spec.write) d.push('Digit boxes: tens ' + spec.write.t + ', units ' + spec.write.u + '.');
         break;
       case 'htu':

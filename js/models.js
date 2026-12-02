@@ -522,12 +522,13 @@
       return {
         v: { a: a, b: b, sum: s, ua: a % 10, ub: b % 10, t: t, t1: t + 1, eq: a + ' + ' + b + ' = ' + s,
              tensAdd: tb ? ((ta + 1) * 10) + ' + ' + (tb * 10) + ' = ' + s : '' },
-        // units first, then swap, then the tens (the order of a written column sum)
+        // units first, then swap, then the tens (the order of a written column sum); the number being
+        // added waits below the board in the same columns, and the exchanged ten gets its own tower
         d: [
-          { at: 'build', cap: a + ' on the board, ' + b + ' beside it', spec: tu(ta, a % 10, false, { beside: tuBeside(b), besideLabel: b + ' ready to add' }) },
-          { at: 'explore', cap: 'Units first: ' + (a % 10) + ' and ' + (b % 10) + ' make 10 units', spec: tu(ta, 10, false, tb ? { beside: [rep('R', tb)], besideLabel: (tb === 1 ? '1 ten' : tb + ' tens') + ' to add next' } : {}) },
-          { at: 'explore', cap: 'Swap the 10 units for 1 ten', spec: tu(ta + 1, 0, false, tb ? { beside: [rep('R', tb)], besideLabel: (tb === 1 ? '1 ten' : tb + ' tens') + ' to add next' } : {}) },
-          { at: 'explore', cap: 'Then the tens: ' + (t + 1) + ' tens and 0 units make ' + s, spec: tu(t + 1, 0) }
+          { at: 'build', cap: a + ' on the board. ' + b + ' below it, in the same columns', spec: tu(ta, a % 10, false, { below: { t: tb, u: b % 10 } }) },
+          { at: 'explore', cap: 'Units first: ' + (a % 10) + ' and ' + (b % 10) + ' make 10 units', spec: tu(ta, 10, false, tb ? { below: { t: tb, u: 0 } } : {}) },
+          { at: 'explore', cap: 'Swap the 10 units for 1 ten. Put it in the tens place in its own tower', spec: tu(ta, 0, false, tb ? { newTen: 1, below: { t: tb, u: 0 } } : { newTen: 1 }) },
+          { at: 'explore', cap: 'Then the tens: ' + (t + 1) + ' tens and 0 units make ' + s, spec: tu(t, 0, { t: String(t + 1), u: '0' }, { newTen: 1 }) }
         ]
       };
     }
@@ -1131,7 +1132,7 @@
     switch (spec.type) {
       case 'tenframes': spec.frames.forEach(function (f) { countStr(f, c); }); break;
       case 'ppw': ['left', 'right', 'whole'].forEach(function (k) { countStr(spec[k].cubes, c); }); break;
-      case 'tu': c.R += spec.t; c.Y += spec.u; break;
+      case 'tu': c.R += spec.t + (spec.newTen || 0); c.Y += spec.u; if (spec.below) { c.R += spec.below.t || 0; c.Y += spec.below.u || 0; } break;
       case 'htu': c.B += spec.h; c.R += spec.t; c.Y += spec.u; break;
       case 'array': (spec.rows || []).forEach(function (r) { countStr(r, c); }); break;
       case 'bdw': (spec.build || []).forEach(function (g) { countStr(g, c); }); break;
@@ -1179,7 +1180,7 @@
         break;
       case 'tu':
         if (spec.t > L.tuSpace || spec.u > L.tuSpace) e.push('tens/units space holds at most ' + L.tuSpace + ' cubes flat');
-        if (spec.write && num(spec.write.t) && +spec.write.t !== spec.t) e.push('tens digit does not match cubes');
+        if (spec.write && num(spec.write.t) && +spec.write.t !== spec.t + (spec.newTen || 0)) e.push('tens digit does not match cubes');
         if (spec.write && num(spec.write.u) && +spec.write.u !== spec.u) e.push('units digit does not match cubes');
         if (spec.write && spec.u > 9) e.push('ten or more units recorded in a digit box');
         break;
