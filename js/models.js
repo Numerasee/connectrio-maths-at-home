@@ -693,7 +693,7 @@
       if (p.kind === 'up') {
         var add = 10 - x.u, res = p.n + add;
         return {
-          v: { n: p.n, h: x.h, t: x.t, u: x.u, add: add, res: res, from: 'units', to: 'ten', eq: p.n + ' + ' + add + ' = ' + res,
+          v: { n: p.n, h: x.h, t: x.t, u: x.u, add: add, res: res, from: 'units', to: 'ten', eq: p.n + ' + ' + add + ' = ' + res, sumQ: p.n + ' + ' + add + ' = ?',
                story: 'Add ' + add + ' more units to ' + p.n + '. Now there are ten units, so exchange them for one ten.' },
           d: [
             { at: 'build', cap: p.n + ', with ' + add + ' more yellow cubes ready', spec: htu(p.n, null, { beside: [rep('Y', add)], besideLabel: add + ' more units' }) },
@@ -704,7 +704,7 @@
       }
       var after = p.n - p.k * 10;
       return {
-        v: { n: p.n, h: x.h, t: x.t, u: x.u, k: p.k, kv: p.k * 10, res: after, h1: x.h - 1, left: 10 - p.k, from: 'hundred', to: 'tens', eq: p.n + ' − ' + (p.k * 10) + ' = ' + after,
+        v: { n: p.n, h: x.h, t: x.t, u: x.u, k: p.k, kv: p.k * 10, res: after, h1: x.h - 1, left: 10 - p.k, from: 'hundred', to: 'tens', eq: p.n + ' − ' + (p.k * 10) + ' = ' + after, sumQ: p.n + ' − ' + (p.k * 10) + ' = ?',
              story: 'Take ' + (p.k * 10) + ' away from ' + p.n + '. There are no tens, so exchange one hundred for ten tens first.' },
         d: [
           { at: 'build', cap: p.n + ': no tens to take away', spec: htu(p.n) },

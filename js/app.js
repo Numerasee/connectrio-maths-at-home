@@ -42,13 +42,14 @@
   function idea(b, it, n) {
     var key = it.act, a = ACTS[key];
     var ds, res;
-    if (it.examples) ds = (params[key] || it.examples).map(function (ex) { return CX.resolve(a, ex).d[it.show[0]]; });
+    var resAt = [];
+    if (it.examples) ds = (params[key] || it.examples).map(function (ex, k) { var r = CX.resolve(a, ex); resAt[k] = r; return r.d[it.show[0]]; });
     else { res = CX.resolve(a, params[key] || a.example); ds = it.show.map(function (i) { return res.d[i]; }).filter(Boolean); }
     // optional written calculation under each picture, as it would look in homework ({a}, {sum}… come from the activity)
     function sum(k) {
-      var t = it.sums && it.sums[k]; if (!t || !res) return '';
+      var t = it.sums && it.sums[k], rv = resAt[k] || res; if (!t || !rv) return '';
       return '<p class="sum">' + t.split('\n').map(function (line, i) {
-        return '<span class="' + (i ? 'sub' : 'main') + '">' + esc(line.replace(/\{(\w+)\}/g, function (m, v) { return res.v[v]; })) + '</span>';
+        return '<span class="' + (i ? 'sub' : 'main') + '">' + esc(line.replace(/\{(\w+)\}/g, function (m, v) { return rv.v[v]; })) + '</span>';
       }).join('') + '</p>';
     }
     var pics = ds.map(function (d, k, arr) {
