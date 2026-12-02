@@ -36,7 +36,7 @@ window.CX_PARENTS = {
         { act: 'ppw-11', title: 'Each cube is 10%', show: [0, 1], sums: ['{eqQ}', '{eq}\n{eqSub}'], ask: 'Ten cubes make 100%. What is the missing part?' }
       ] },
     { id: 'tens-units', name: 'Tens and Units', diagram: 'tu', colour: 'R',
-      how: 'Red cubes are tens. Yellow cubes are units. Build the number, then write the digits in the boxes underneath.',
+      how: 'Red cubes are tens. Yellow cubes are units (some children and schools say ones). Build the number, then write the digits in the boxes underneath.',
       ideas: [
         { act: 'tu-01', title: 'Build a number', show: [0], sums: ['{eq}'], challenge: ['Ask your child to build', '{n}'], ask: 'Build it first, then check. What is each red cube worth? And each yellow one?' },
         { act: 'tu-04', title: 'Swap ten units for a ten', show: [0, 1, 2], sums: ['{n} + {k} = ?', '10 units = 1 ten\n{eqBond}', '{eq}'],
@@ -44,7 +44,7 @@ window.CX_PARENTS = {
         { act: 'tu-07', title: 'Add and swap', show: [0, 1, 2, 3], sums: ['{a} + {b} = ?', '{ua} + {ub} = 10', '10 units = 1 ten', '{eq}\n{tensAdd}'], ask: 'Add the units first. Do they make 10? Swap them for a ten, then add the tens.' }
       ] },
     { id: 'hundreds-tens-units', name: 'Hundreds, Tens and Units', diagram: 'htu', colour: 'B',
-      how: 'Blue cubes are hundreds, red are tens and yellow are units. Build the number, then write each digit in its box.',
+      how: 'Blue cubes are hundreds, red are tens and yellow are units (or ones). Build the number, then write each digit in its box.',
       ideas: [
         { act: 'htu-01', title: 'Build a big number', show: [0], sums: ['{eq}'], challenge: ['Ask your child to build', '{n}'], ask: 'Build it first, then check. What is each colour worth?' },
         { act: 'htu-04', title: 'When a column is empty', show: [0, 1], sums: ['{eq}', '{eq2}'], ask: 'Why do we write 0 in the tens box?' },
