@@ -76,12 +76,15 @@ svg { display: block; }
 /* Each picture is the real page, landscape or portrait, and all six are drawn at the same
    paper size: the long side of every A4 page is the full width of the square. */
 .board-card .thumb { flex: 0 0 56%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 8px; border-radius: 18px; }
-.board-card.c-R .thumb { background: var(--red); } .board-card.c-Y .thumb { background: var(--yellow); } .board-card.c-B .thumb { background: var(--blue); }
+/* frames use the two blues of the Connectrio lettering, shaded light to dark like the logo */
+.board-card .thumb { background: linear-gradient(#3E8EE6, #2F64C0); box-shadow: inset 0 -6px 0 rgba(20,50,110,.35); }
 .thumb svg { background: #fff; border-radius: 6px; box-shadow: 0 4px 0 rgba(27,37,64,.28); }
 .board-card .thumb.land svg { width: 100%; height: auto; aspect-ratio: 297 / 210; }
 .board-card .thumb.port svg { height: 100%; width: auto; aspect-ratio: 210 / 297; }
 .board-card .name { display: block; flex: 1; font-weight: 900; font-size: 20px; line-height: 1.2; }
-.cube.badge { position: absolute; top: -12px; right: -10px; width: 30px; height: 30px; rotate: 12deg; }
+.cluster { position: absolute; top: -18px; right: -12px; width: 58px; height: 50px; pointer-events: none; }
+.cluster .cube { position: absolute; width: 26px; height: 26px; filter: drop-shadow(0 2px 0 rgba(27,37,64,.35)); }
+.cluster .q1 { left: 0; bottom: 0; rotate: -8deg; } .cluster .q2 { right: 0; bottom: 2px; rotate: 10deg; } .cluster .q3 { left: 15px; top: 0; rotate: 4deg; }
 
 .safety { margin-top: 34px; color: var(--muted); font-size: 15px; background: var(--card); border-radius: 20px; padding: 0 16px; border: 2px dashed var(--line); }
 .safety[open] { padding-bottom: 14px; }

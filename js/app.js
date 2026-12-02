@@ -15,6 +15,11 @@
       '<rect x="2" y="2" width="36" height="36" rx="8" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/>' +
       '<rect x="8" y="7" width="24" height="6" rx="3" fill="#fff" opacity=".45"/><rect x="2" y="30" width="36" height="8" rx="4" fill="#000" opacity=".12"/></svg>';
   }
+  // three cubes, one of each colour, stacked in the card's corner; the card's own colour sits on top
+  function cluster(top) {
+    var rest = 'RYB'.replace(top, '');
+    return '<span class="cluster" aria-hidden="true">' + cube(rest[0], 'cube q1') + cube(rest[1], 'cube q2') + cube(top, 'cube q3') + '</span>';
+  }
   function cubeRow(n, start) { var o = '', k = 'RYB'; for (var i = 0; i < n; i++) o += cube(k[(i + (start || 0)) % 3]); return o; }
 
   function home() {
@@ -27,7 +32,7 @@
       '<ul class="boards">' + C.boards.map(function (b) {
         return '<li><a class="board-card c-' + b.colour + '" href="#' + b.id + '">' +
           '<span class="thumb ' + (/^(tenframes|array)$/.test(b.diagram) ? 'port' : 'land') + '">' + CX.blankBoard(b.diagram, '') + '</span>' +
-          '<span class="name">' + esc(b.name) + '</span>' + cube(b.colour, 'cube badge') + '</a></li>';
+          '<span class="name">' + esc(b.name) + '</span>' + cluster(b.colour) + '</a></li>';
       }).join('') + '</ul>' +
       '<details class="safety"><summary>Safety and privacy</summary>' +
       C.safety.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
