@@ -59,6 +59,7 @@
     var k = 'RYB'[('RYB'.indexOf(b.colour) + n - 1) % 3];
     return '<article class="idea k-' + k + '" id="i-' + key + '">' +
       '<h2 class="idea-head"><span class="num n-' + k + '">' + n + '</span>' + esc(it.title) + '</h2><div class="idea-body">' +
+      (it.why ? '<p class="why"><strong>' + esc(it.why[0]) + '</strong> ' + calc(it.why[1]) + '</p>' : '') +
       '<div class="pics' + (pics.length > 1 ? ' many' : '') + '"' + (pics.length > 1 ? ' tabindex="0" role="region" aria-label="' + esc(it.title) + ', ' + pics.length + (it.examples ? ' examples"' : ' steps"') : '') + '>' + pics.join('') + '</div>' +
       (pics.length > 1 ? '<p class="swipe" aria-hidden="true">' + (it.examples ? 'Swipe for the next number →' : 'Swipe for each step →') + '</p>' : '') +
       '<div class="ask"><span class="ask-face" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F2B705"/><circle cx="14" cy="17" r="2.6" fill="#1B2540"/><circle cx="26" cy="17" r="2.6" fill="#1B2540"/><path d="M12.5 24c2 4 13 4 15 0" fill="none" stroke="#1B2540" stroke-width="2.6" stroke-linecap="round"/></svg></span>' +

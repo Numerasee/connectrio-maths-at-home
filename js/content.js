@@ -39,7 +39,9 @@ window.CX_PARENTS = {
       how: 'Red cubes are tens. Yellow cubes are units. Build the number, then write the digits in the boxes underneath.',
       ideas: [
         { act: 'tu-01', title: 'Build a number', show: [0], sums: ['{eq}'], ask: 'What is each red cube worth? And each yellow one?' },
-        { act: 'tu-04', title: 'Swap ten units for a ten', show: [0, 1, 2], sums: ['{n} + 1 = ?', '', '{n} + 1 = {after}'], ask: 'You have ten units. What can you swap them for?' },
+        { act: 'tu-04', title: 'Swap ten units for a ten', show: [0, 1, 2], sums: ['{n} + 1 = ?', '', '{n} + 1 = {after}'],
+          why: ['Why swap?', 'Each box can only show one digit, 0 to 9. So when there are 10 units, swap them for 1 ten. It is still the same amount. This is the exchange your child will use in written sums.'],
+          ask: 'You have ten units. Can you swap them for one ten? Is it still the same number?' },
         { act: 'tu-07', title: 'Add and swap', show: [0, 1, 2], sums: ['{a} + {b} = ?', '', '{eq}'], ask: 'Push the numbers together. Can you make a swap?' }
       ] },
     { id: 'hundreds-tens-units', name: 'Hundreds, Tens and Units', diagram: 'htu', colour: 'B',
