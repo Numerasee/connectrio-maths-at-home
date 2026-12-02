@@ -54,7 +54,7 @@
     var pics = ds.map(function (d, k, arr) {
       return '<figure>' + (arr.length > 1 && !it.examples ? '<span class="step">' + (k + 1) + '</span>' : '') +
         '<div class="paper">' + CX.render(d.spec) + '</div>' + sum(k) +
-        '<figcaption>' + esc(d.cap) + '</figcaption></figure>';
+        '<figcaption>' + calc(d.cap) + '</figcaption></figure>';
     });
     var k = 'RYB'[('RYB'.indexOf(b.colour) + n - 1) % 3];
     return '<article class="idea k-' + k + '" id="i-' + key + '">' +
@@ -62,7 +62,7 @@
       '<div class="pics' + (pics.length > 1 ? ' many' : '') + '"' + (pics.length > 1 ? ' tabindex="0" role="region" aria-label="' + esc(it.title) + ', ' + pics.length + (it.examples ? ' examples"' : ' steps"') : '') + '>' + pics.join('') + '</div>' +
       (pics.length > 1 ? '<p class="swipe" aria-hidden="true">' + (it.examples ? 'Swipe for the next number →' : 'Swipe for each step →') + '</p>' : '') +
       '<div class="ask"><span class="ask-face" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#F2B705"/><circle cx="14" cy="17" r="2.6" fill="#1B2540"/><circle cx="26" cy="17" r="2.6" fill="#1B2540"/><path d="M12.5 24c2 4 13 4 15 0" fill="none" stroke="#1B2540" stroke-width="2.6" stroke-linecap="round"/></svg></span>' +
-      '<p class="bubble"><strong>' + esc(C.ask) + '</strong>' + esc(it.ask) + '</p></div>' +
+      '<p class="bubble"><strong>' + esc(C.ask) + '</strong>' + calc(it.ask) + '</p></div>' +
       '<button type="button" class="again" data-again="' + key + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8.5" cy="8.5" r="1.7" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/></svg>' +
       'New numbers</button></div></article>';
@@ -78,12 +78,27 @@
       '<a class="home-btn" href="#home">' + cube('B') + 'Pick another board</a>';
   }
 
+  // keep each calculation in running text on one line, e.g. "6 + 3 = 9" never breaks
+  function calc(t) {
+    return esc(t).replace(/[\d?]+(?:\/\d+)?%?(?:\s*[+−×÷=-]\s*[\d?]+(?:\/\d+)?%?)+/g, function (m) { return '<span class="calc">' + m + '</span>'; });
+  }
+  // written sums never wrap: on a narrow phone the line gets a little smaller instead
+  function fitSums(root) {
+    [].forEach.call((root || view).querySelectorAll('.sum span'), function (s) {
+      s.style.fontSize = '';
+      var box = s.parentNode, max = box.clientWidth - 20, size = parseFloat(getComputedStyle(s).fontSize);
+      while (s.getBoundingClientRect().width > max && size > 11) { size -= 1; s.style.fontSize = size + 'px'; }
+    });
+  }
+  window.addEventListener('resize', function () { fitSums(); });
+
   function route() {
     var id = (location.hash || '#home').slice(1), b = board(id);
     view.innerHTML = b ? boardPage(b) : home();
     document.body.className = b ? 'on-board' : 'on-home';
     window.scrollTo(0, 0);
     if (b) view.querySelector('h1').focus({ preventScroll: true });
+    fitSums();
   }
 
   view.addEventListener('click', function (e) {
@@ -100,7 +115,7 @@
     var art = document.getElementById('i-' + key), tmp = document.createElement('div');
     tmp.innerHTML = idea(b, it, b.ideas.indexOf(it) + 1);
     tmp.firstChild.querySelector('.pics').classList.add('fresh');
-    art.replaceWith(tmp.firstChild);
+    var fresh = tmp.firstChild; art.replaceWith(fresh); fitSums(fresh);
     document.querySelector('#i-' + key + ' .again').focus();
   });
 
